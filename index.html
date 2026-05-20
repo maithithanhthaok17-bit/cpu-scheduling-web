@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduling Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CPU Scheduling</p>
+        <h1>Mô phỏng trực quan các thuật toán điều phối CPU</h1>
+        <p class="hero-text">
+          So sánh FCFS, SJF, Round Robin và Priority Scheduling trên cùng một bộ tiến trình.
+          Ứng dụng hiển thị Gantt Chart, Waiting Time và Turnaround Time theo thời gian thực.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">Thuật toán hỗ trợ</p>
+        <div class="pill-grid">
+          <span>FCFS</span>
+          <span>SJF</span>
+          <span>Round Robin</span>
+          <span>Priority</span>
+        </div>
+        <p class="hero-card-note">Quy ước: số Priority nhỏ hơn thì ưu tiên cao hơn.</p>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel panel-input">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Dữ liệu vào</p>
+            <h2>Danh sách tiến trình</h2>
+          </div>
+          <div class="toolbar">
+            <button id="loadSampleBtn" class="secondary-button" type="button">Nạp dữ liệu mẫu</button>
+            <button id="addRowBtn" class="secondary-button" type="button">Thêm tiến trình</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Arrival Time</th>
+                <th>Burst Time</th>
+                <th id="inputPriorityHeader">Priority</th>
+                <th id="inputActionHeader">Thao tac</th>
+              </tr>
+            </thead>
+            <tbody id="processTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="controls">
+          <label>
+            Thuật toán
+            <select id="algorithmSelect">
+              <option value="fcfs">FCFS</option>
+              <option value="sjf">SJF</option>
+              <option value="rr">Round Robin</option>
+              <option value="priority">Priority Scheduling</option>
+            </select>
+          </label>
+          <label id="quantumField">
+            Quantum
+            <input id="quantumInput" type="number" min="1" value="2">
+          </label>
+          <button id="simulateBtn" class="primary-button" type="button">Mô phỏng</button>
+        </div>
+      </section>
+
+      <section class="panel panel-output">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Kết quả</p>
+            <h2>Biểu đồ Gantt và thông số</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p>Thuật toán</p>
+            <strong id="selectedAlgorithmLabel">Chưa mô phỏng</strong>
+          </article>
+          <article class="stat-card">
+            <p>Average Waiting Time</p>
+            <strong id="avgWaitingLabel">0.00</strong>
+          </article>
+          <article class="stat-card">
+            <p>Average Turnaround Time</p>
+            <strong id="avgTurnaroundLabel">0.00</strong>
+          </article>
+          <article class="stat-card">
+            <p>Tổng thời gian hoàn thành</p>
+            <strong id="finishTimeLabel">0</strong>
+          </article>
+        </div>
+
+        <div class="gantt-card">
+          <div class="gantt-header">
+            <h3>Gantt Chart</h3>
+            <p id="ganttNote">Nhập dữ liệu và nhấn "Mô phỏng" để xem timeline.</p>
+          </div>
+          <div id="ganttChart" class="gantt-chart empty-state"></div>
+          <div id="ganttTimeline" class="gantt-timeline"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Arrival</th>
+                <th>Burst</th>
+                <th id="resultPriorityHeader">Priority</th>
+                <th>Completion</th>
+                <th>Waiting</th>
+                <th>Turnaround</th>
+              </tr>
+            </thead>
+            <tbody id="resultTableBody">
+              <tr>
+                <td colspan="7" class="empty-row">Chưa có dữ liệu kết quả.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="scheduler-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
